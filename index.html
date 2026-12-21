@@ -1,0 +1,508 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ôn tập trắc nghiệm</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f2f5f9;--card:#fff;--ink:#14213d;--mute:#5b6678;--line:#d9e0ea;--main:#1d4ed8;--main-d:#1e3a8a;--ok:#15803d;--okbg:#e6f6ec;--bad:#b91c1c;--badbg:#fdeaea;--hl:#fde047}
+@media (prefers-color-scheme:dark){:root{--bg:#0f1624;--card:#18223a;--ink:#eef2fb;--mute:#9aa7bf;--line:#2b3957;--main:#6d9bff;--main-d:#9bbaff;--ok:#4ade80;--okbg:#10301f;--bad:#f87171;--badbg:#3a1717;--hl:#facc15}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Be Vietnam Pro",system-ui,sans-serif}
+.wrap{max-width:760px;margin:0 auto;padding:20px 16px 80px}
+h1{font-size:1.6rem;margin:8px 0 4px}
+.sub{color:var(--mute);margin:0 0 20px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:18px;margin-bottom:14px}
+label{display:block;font-weight:500;margin-bottom:6px}
+textarea,select,input[type=file]{width:100%;padding:10px 12px;border:1px solid var(--line);border-radius:8px;font:inherit;background:var(--bg);color:var(--ink);margin-top:8px}
+select{width:auto;margin:0 6px}
+input[type=text]{width:100%;padding:11px 12px;border:1px solid var(--line);border-radius:8px;font:inherit;background:var(--bg);color:var(--ink)}
+.opt{display:flex;gap:10px;align-items:flex-start;padding:10px 12px;border:1px solid var(--line);border-radius:8px;margin-top:8px;cursor:pointer}
+.opt input{margin-top:5px}
+.opt.sel{border-color:var(--main);background:color-mix(in srgb,var(--main) 10%,transparent)}
+.opt.ok{border-color:var(--ok);background:var(--okbg)}
+.opt.bad{border-color:var(--bad);background:var(--badbg)}
+button{font:inherit;font-weight:500;padding:11px 20px;border-radius:8px;border:1px solid var(--main);background:var(--main);color:#fff;cursor:pointer}
+button.ghost{background:transparent;color:var(--main)}
+button:focus-visible,input:focus-visible{outline:3px solid var(--hl);outline-offset:2px}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.bar{position:sticky;top:0;z-index:5;background:var(--bg);padding:10px 0;border-bottom:1px solid var(--line);margin-bottom:14px;display:flex;justify-content:space-between;align-items:center;gap:10px}
+.timer{font-weight:700;font-variant-numeric:tabular-nums}
+.qn{font-weight:700;color:var(--main-d)}
+.exp{margin-top:10px;padding:10px 12px;border-left:4px solid var(--hl);background:color-mix(in srgb,var(--hl) 18%,transparent);border-radius:4px;font-size:.95rem}
+.score{font-size:2.6rem;font-weight:700;margin:0}
+.grid{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.dot{width:34px;height:34px;border-radius:6px;border:1px solid var(--line);display:flex;align-items:center;justify-content:center;font-size:.85rem;text-decoration:none;color:var(--ink)}
+.dot.done{background:var(--main);color:#fff;border-color:var(--main)}
+.dot.ok{background:var(--ok);color:#fff;border-color:var(--ok)}
+.dot.bad{background:var(--bad);color:#fff;border-color:var(--bad)}
+.hide{display:none}
+table{width:100%;border-collapse:collapse;font-size:.92rem}
+td,th{text-align:left;padding:8px;border-bottom:1px solid var(--line)}
+.note{font-size:.88rem;color:var(--mute)}
+input[type=number]{padding:9px 10px;border:1px solid var(--line);border-radius:8px;font:inherit;background:var(--bg);color:var(--ink)}
+.brand{display:inline-block;font-weight:700;color:var(--main-d);border-bottom:3px solid var(--hl);padding-bottom:2px;margin-bottom:6px}
+.steps{margin:0 0 4px;padding-left:20px;color:var(--mute)}
+details.support{margin-top:6px}
+details.support summary{cursor:pointer;font-weight:500;color:var(--main-d)}
+.qr{display:block;max-width:260px;width:100%;margin:14px auto 4px;border-radius:12px;border:1px solid var(--line)}
+footer{margin-top:28px;text-align:center;color:var(--mute);font-size:.88rem}
+dialog{border:1px solid var(--line);border-radius:14px;padding:0;max-width:480px;width:calc(100% - 24px);max-height:92vh;background:var(--card);color:var(--ink)}
+dialog::backdrop{background:rgba(10,20,40,.55);backdrop-filter:blur(3px)}
+.pay-in{padding:20px}
+.plans{display:grid;gap:8px;margin:12px 0}
+.plan{display:flex;justify-content:space-between;gap:10px;border:1px solid var(--line);border-radius:8px;padding:10px 12px}
+.plan.best{border-color:var(--main);background:color-mix(in srgb,var(--main) 10%,transparent)}
+.pro{background:var(--hl);color:#14213d;border-radius:999px;padding:1px 10px;font-weight:700;font-size:.8rem}
+.pips{display:inline-flex;gap:5px;vertical-align:middle;margin-right:6px}
+.pip{width:26px;height:8px;border-radius:4px;background:var(--line)}
+.pip.on{background:var(--main)}
+@keyframes pop{from{opacity:0;transform:translateY(12px) scale(.97)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:no-preference){dialog[open]{animation:pop .22s ease-out}}
+@media (prefers-reduced-motion:no-preference){.opt{transition:background .15s,border-color .15s}}
+</style>
+</head>
+<body>
+
+<!-- Form ẩn để Netlify nhận kết quả (xem trong Netlify > Forms) -->
+<form name="ketqua" method="POST" data-netlify="true" netlify-honeypot="bot" hidden>
+  <input name="bot"><input name="ten"><input name="diem"><input name="tong"><input name="thoigian"><input name="cau_sai"><input name="che_do"><input name="luc">
+</form>
+
+<div class="wrap">
+
+<!-- MÀN HÌNH 1: BẮT ĐẦU -->
+<section id="start">
+  <div class="brand">Minh Huy Media</div>
+  <h1 id="title">Ôn tập trắc nghiệm</h1>
+  <p class="sub" id="subtitle">Tải tài liệu của em lên, hệ thống tự soạn câu hỏi trắc nghiệm để em luyện tập ngay.</p>
+  <ol class="steps">
+    <li>Nhập họ tên.</li>
+    <li>Tải file PDF, Word hoặc .txt (hoặc dán nội dung) rồi chọn số câu.</li>
+    <li>Làm bài, xem đáp án và giải thích, làm lại các câu sai.</li>
+  </ol>
+  <p></p>
+  <div class="card">
+    <label for="name">Họ và tên</label>
+    <input type="text" id="name" autocomplete="name" placeholder="Nhập họ và tên của em">
+    <div style="margin-top:16px">
+      <label>Chế độ</label>
+      <div class="opt sel" id="m1"><input type="radio" name="mode" value="learn" checked><div><b>Ôn tập</b><br><span class="note">Chọn xong là biết đúng sai và xem giải thích ngay.</span></div></div>
+      <div class="opt" id="m2"><input type="radio" name="mode" value="exam"><div><b>Thi thử</b><br><span class="note">Có tính giờ, làm hết rồi nộp bài mới chấm.</span></div></div>
+    </div>
+    <div style="margin-top:16px" class="row">
+      <label style="margin:0"><input type="checkbox" id="shuffle" checked> Đảo thứ tự câu hỏi và đáp án</label>
+    </div>
+    <p id="err" class="note" style="color:var(--bad)"></p>
+    <button id="go">Làm bộ câu hỏi có sẵn</button>
+  </div>
+  <div class="card">
+    <b>Hoặc tạo câu hỏi từ tài liệu của em</b>
+    <div id="quota" class="note" style="margin-top:6px"></div>
+    <p class="note">Tải lên file PDF, Word (.docx) hoặc .txt, hoặc dán nội dung bài học. Hệ thống sẽ tự soạn câu hỏi trắc nghiệm từ nội dung đó. Tài liệu nên là file có chữ, không phải ảnh chụp.</p>
+    <input type="file" id="file" accept=".pdf,.docx,.txt">
+    <textarea id="paste" rows="5" placeholder="Hoặc dán nội dung bài học vào đây"></textarea>
+    <div class="row" style="margin-top:12px">
+      <span>Số câu (<span id="cmax">5 đến 10</span>): <input type="number" id="count" min="5" max="10" value="10" style="width:90px"></span>
+      <button id="gen">Tạo câu hỏi và làm bài</button>
+    </div>
+    <p id="genmsg" class="note" role="status"></p>
+  </div>
+  <div class="card hide" id="histCard">
+    <b>Các lần làm gần đây (trên máy này)</b>
+    <table id="hist"></table>
+  </div>
+</section>
+
+<!-- MÀN HÌNH 2: LÀM BÀI -->
+<section id="quiz" class="hide">
+  <div class="bar">
+    <span id="who"></span>
+    <span>Đã làm <b id="cnt">0</b>/<span id="tot"></span></span>
+    <span class="timer" id="clock">00:00</span>
+  </div>
+  <div class="card"><b>Danh sách câu</b><div class="grid" id="map"></div></div>
+  <div id="list"></div>
+  <div class="row"><button id="submit">Nộp bài</button></div>
+</section>
+
+<!-- MÀN HÌNH 3: KẾT QUẢ -->
+<section id="result" class="hide">
+  <div class="card">
+    <p class="note" id="rwho"></p>
+    <p class="score"><span id="rscore"></span></p>
+    <p id="rdetail"></p>
+    <p class="note" id="rsend"></p>
+    <div class="row">
+      <button id="again">Làm lại</button>
+      <button class="ghost" id="redo">Chỉ làm lại các câu sai</button>
+    </div>
+  </div>
+  <div id="review"></div>
+</section>
+
+<footer>
+  <details class="support">
+    <summary>Ủng hộ team Minh Huy Media</summary>
+    <p>Trang này miễn phí cho mọi người dùng. Nếu thấy hữu ích, em có thể chuyển khoản ủng hộ team để duy trì và phát triển thêm bằng cách quét mã QR bên dưới (dùng được với mọi ứng dụng ngân hàng và ví điện tử).</p>
+    <img class="qr" src="qr.jpg" alt="Mã QR chuyển tiền ủng hộ, chủ tài khoản LE MINH HUY">
+  </details>
+  <p>© Minh Huy Media</p>
+</footer>
+
+<dialog id="pay" aria-labelledby="payTitle">
+  <div class="pay-in">
+    <b id="payTitle" style="font-size:1.2rem">Nâng cấp Pro để tạo đề không giới hạn</b>
+    <p class="note" id="payWhy"></p>
+    <div class="plans" id="plans"></div>
+    <ol class="steps">
+      <li>Quét mã QR rồi chuyển khoản theo gói em chọn.</li>
+      <li>Ghi nội dung chuyển khoản: <b id="payRef"></b></li>
+      <li>Nhắn cho team qua <span id="payContact"></span> để nhận mã kích hoạt, rồi nhập vào ô bên dưới.</li>
+    </ol>
+    <img class="qr" src="qr.jpg" alt="Mã QR chuyển tiền, chủ tài khoản LE MINH HUY">
+    <label for="code" style="margin-top:12px">Mã kích hoạt</label>
+    <input type="text" id="code" placeholder="MH-20270119-XXXXXXXXXX" autocomplete="off">
+    <p id="codeMsg" class="note" role="status"></p>
+    <div class="row"><button id="activate">Kích hoạt</button><button class="ghost" id="payClose">Để sau</button></div>
+  </div>
+</dialog>
+
+</div>
+
+<script>
+/* =====================================================================
+   PHẦN BẠN CHỈNH: tiêu đề và danh sách câu hỏi
+   Mỗi câu: q = câu hỏi, a = các đáp án, c = vị trí đáp án đúng (bắt đầu từ 0),
+   e = lời giải thích (có thể để trống "")
+   ===================================================================== */
+const CONFIG = {
+  title: "Ôn tập trắc nghiệm",
+  subtitle: "Bộ câu hỏi trắc nghiệm ôn tập",
+  minutes: 15,           // thời gian ở chế độ Thi thử (phút)
+  freeLimit: 3,          // số lượt tạo đề miễn phí (phải khớp FREE_LIMIT trong generate.js)
+  freeMax: 15,           // số câu tối đa mỗi lượt ở gói miễn phí
+  proMax: 200,           // số câu tối đa mỗi lượt ở gói Pro
+  contact: "Zalo 0965214367",
+  contactLink: "https://zalo.me/0965214367",
+  plans: [               // days = số ngày dùng khi tạo mã (vĩnh viễn: dùng "forever")
+    {name:"Gói 1 tháng", price:"20.000đ", days:30},
+    {name:"Gói 3 tháng", price:"45.000đ", days:90},
+    {name:"Gói 1 năm", price:"120.000đ", days:365, best:true},
+    {name:"Gói vĩnh viễn", price:"300.000đ", days:"forever"}
+  ]
+};
+
+const QUESTIONS = [
+  {q:"Chủ quyền lãnh thổ quốc gia của Việt Nam là gì?",
+   a:["Quyền tối cao, tuyệt đối và riêng biệt của Việt Nam đối với lãnh thổ của mình","Quyền của người dân sinh sống ở vùng biên giới","Quyền sử dụng tài nguyên của các nước láng giềng","Quyền chung của các quốc gia trong khu vực"],
+   c:0, e:"Chủ quyền lãnh thổ là quyền tối cao, tuyệt đối, hoàn toàn và riêng biệt của quốc gia đối với lãnh thổ của mình."},
+  {q:"Lãnh thổ quốc gia Việt Nam gồm những bộ phận nào?",
+   a:["Chỉ vùng đất liền","Vùng đất, vùng nước, vùng trời và lòng đất","Chỉ vùng đất và vùng biển","Chỉ vùng đất và vùng trời"],
+   c:1, e:"Lãnh thổ gồm vùng đất, vùng nước, vùng trời và lòng đất."},
+  {q:"Biên giới quốc gia của Việt Nam là gì?",
+   a:["Khu vực dân cư gần cửa khẩu","Hàng rào ngăn cách giữa hai nước","Đường và mặt phẳng thẳng đứng theo đường đó để xác định giới hạn lãnh thổ của Việt Nam","Vùng đệm do hai nước cùng quản lý"],
+   c:2, e:"Theo Luật Biên giới quốc gia 2003, biên giới là đường và mặt phẳng thẳng đứng theo đường đó xác định giới hạn lãnh thổ."},
+  {q:"Khi có tín hiệu báo động phòng không trong giờ học, học sinh cần làm gì?",
+   a:["Tự ý chạy về nhà","Chạy ra sân để quan sát tình hình","Giữ bình tĩnh, nghe chỉ dẫn của giáo viên và sơ tán có trật tự vào nơi trú ẩn","Ở yên tại chỗ ngồi, không cần di chuyển"],
+   c:2, e:"Phải giữ bình tĩnh, chấp hành lệnh của thầy cô và sơ tán có tổ chức; không tự ý rời trường hay ra nơi trống trải."},
+  {q:"Việc làm nào thể hiện trách nhiệm của học sinh trong phòng không nhân dân ở nhà trường?",
+   a:["Bỏ qua các buổi diễn tập","Tham gia nghiêm túc diễn tập và bảo vệ công trình phòng không của trường","Chỉ phổ biến cho bạn bè sau khi có chiến sự","Tự đặt ra quy tắc sơ tán riêng"],
+   c:1, e:"Học sinh cần nắm tín hiệu báo động, tham gia diễn tập, giữ trật tự và bảo vệ công trình phòng không."}
+];
+/* ===================== HẾT PHẦN CHỈNH ===================== */
+
+const $ = id => document.getElementById(id);
+const LETTERS = "ABCDEFGH";
+let S = null; // trạng thái phiên làm bài
+
+function shuf(arr){const a=arr.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+function fmt(s){const m=Math.floor(s/60),x=s%60;return String(m).padStart(2,"0")+":"+String(x).padStart(2,"0")}
+function esc(t){const d=document.createElement("div");d.textContent=t;return d.innerHTML}
+function show(id){["start","quiz","result"].forEach(k=>$(k).classList.toggle("hide",k!==id));window.scrollTo(0,0)}
+function store(key,val){try{if(val===undefined)return JSON.parse(localStorage.getItem(key));localStorage.setItem(key,JSON.stringify(val))}catch(e){return null}}
+
+$("title").textContent = CONFIG.title;
+document.title = CONFIG.title;
+$("go").textContent = "Làm bộ câu hỏi mẫu (" + QUESTIONS.length + " câu)";
+
+document.querySelectorAll("input[name=mode]").forEach(r=>r.addEventListener("change",()=>{
+  $("m1").classList.toggle("sel",r.value==="learn"&&r.checked);
+  $("m2").classList.toggle("sel",r.value==="exam"&&r.checked);
+}));
+$("m1").addEventListener("click",()=>{$("m1").querySelector("input").checked=true;$("m1").classList.add("sel");$("m2").classList.remove("sel")});
+$("m2").addEventListener("click",()=>{$("m2").querySelector("input").checked=true;$("m2").classList.add("sel");$("m1").classList.remove("sel")});
+$("name").value = store("hq_name") || "";
+
+function renderHistory(){
+  const h = store("hq_hist") || [];
+  $("histCard").classList.toggle("hide",!h.length);
+  $("hist").innerHTML = "<tr><th>Thời điểm</th><th>Chế độ</th><th>Điểm</th><th>Thời gian</th></tr>" +
+    h.slice(0,8).map(x=>`<tr><td>${esc(x.luc)}</td><td>${x.mode==="exam"?"Thi thử":"Ôn tập"}</td><td>${x.ok}/${x.tot}</td><td>${fmt(x.sec)}</td></tr>`).join("");
+}
+renderHistory();
+
+function start(pool){
+  const name = $("name").value.trim();
+  if(!name){$("err").textContent="Em hãy nhập họ và tên trước khi bắt đầu.";$("name").focus();return}
+  $("err").textContent="";
+  store("hq_name",name);
+  const mode = document.querySelector("input[name=mode]:checked").value;
+  const doShuffle = $("shuffle").checked;
+  let qs = pool.map(q=>{
+    const idx = q.a.map((_,i)=>i);
+    const order = doShuffle ? shuf(idx) : idx;
+    return {q:q.q,e:q.e,a:order.map(i=>q.a[i]),c:order.indexOf(q.c),pick:null,orig:q};
+  });
+  if(doShuffle) qs = shuf(qs);
+  S = {name,mode,qs,t0:Date.now(),limit:CONFIG.minutes*60,done:false,timer:null};
+  $("who").textContent = name;
+  $("tot").textContent = qs.length;
+  buildQuiz();
+  show("quiz");
+  tick();
+  S.timer = setInterval(tick,1000);
+}
+
+function tick(){
+  const el = Math.floor((Date.now()-S.t0)/1000);
+  if(S.mode==="exam"){
+    const left = Math.max(0,S.limit-el);
+    $("clock").textContent = "Còn " + fmt(left);
+    if(left===0) finish();
+  } else $("clock").textContent = fmt(el);
+}
+
+function buildQuiz(){
+  $("list").innerHTML = S.qs.map((q,i)=>`
+    <div class="card" id="q${i}">
+      <div class="qn">Câu ${i+1}</div>
+      <div>${esc(q.q)}</div>
+      ${q.a.map((t,j)=>`<div class="opt" data-q="${i}" data-o="${j}"><input type="radio" name="r${i}" tabindex="-1"><div><b>${LETTERS[j]}.</b> ${esc(t)}</div></div>`).join("")}
+      <div class="exp hide" id="e${i}"></div>
+    </div>`).join("");
+  $("map").innerHTML = S.qs.map((_,i)=>`<a class="dot" id="d${i}" href="#q${i}">${i+1}</a>`).join("");
+  document.querySelectorAll("#list .opt").forEach(o=>o.addEventListener("click",()=>pick(+o.dataset.q,+o.dataset.o)));
+  updateCount();
+}
+
+function pick(i,j){
+  if(S.done) return;
+  const q = S.qs[i];
+  if(S.mode==="learn" && q.pick!==null) return; // đã chốt
+  q.pick = j;
+  const opts = document.querySelectorAll(`[data-q="${i}"]`);
+  opts.forEach((o,k)=>{o.classList.toggle("sel",k===j);o.querySelector("input").checked = (k===j)});
+  if(S.mode==="learn"){
+    opts.forEach((o,k)=>{o.classList.remove("sel");if(k===q.c)o.classList.add("ok");else if(k===j)o.classList.add("bad")});
+    const e = $("e"+i);
+    e.classList.remove("hide");
+    e.textContent = (j===q.c?"Chính xác. ":"Chưa đúng. Đáp án đúng là "+LETTERS[q.c]+". ") + (q.e||"");
+    $("d"+i).classList.add(j===q.c?"ok":"bad");
+  } else $("d"+i).classList.add("done");
+  updateCount();
+}
+
+function updateCount(){
+  $("cnt").textContent = S.qs.filter(q=>q.pick!==null).length;
+}
+
+function finish(){
+  if(S.done) return;
+  const blank = S.qs.filter(q=>q.pick===null).length;
+  if(blank && S.mode==="exam" && (Date.now()-S.t0)/1000 < S.limit){
+    if(!confirm("Em còn "+blank+" câu chưa làm. Vẫn nộp bài?")) return;
+  }
+  S.done = true;
+  clearInterval(S.timer);
+  const sec = Math.min(Math.floor((Date.now()-S.t0)/1000), S.mode==="exam"?S.limit:1e9);
+  const ok = S.qs.filter(q=>q.pick===q.c).length;
+  const tot = S.qs.length;
+  const wrongNums = S.qs.map((q,i)=>q.pick===q.c?null:i+1).filter(Boolean);
+  const luc = new Date().toLocaleString("vi-VN");
+
+  $("rwho").textContent = S.name + " · " + (S.mode==="exam"?"Thi thử":"Ôn tập") + " · " + luc;
+  $("rscore").textContent = (Math.round(ok/tot*100)/10).toFixed(1).replace(".",",") + " điểm";
+  $("rdetail").textContent = "Đúng " + ok + "/" + tot + " câu. Sai " + (tot-ok-blank0()) + " câu, bỏ trống " + blank0() + " câu. Thời gian làm bài: " + fmt(sec) + ".";
+  function blank0(){return S.qs.filter(q=>q.pick===null).length}
+
+  $("review").innerHTML = S.qs.map((q,i)=>{
+    const good = q.pick===q.c;
+    return `<div class="card"><div class="qn">Câu ${i+1} · ${q.pick===null?"Bỏ trống":good?"Đúng":"Sai"}</div>
+      <div>${esc(q.q)}</div>
+      ${q.a.map((t,j)=>`<div class="opt ${j===q.c?"ok":(j===q.pick?"bad":"")}" style="cursor:default"><div><b>${LETTERS[j]}.</b> ${esc(t)}${j===q.pick?" (em chọn)":""}${j===q.c?" (đáp án đúng)":""}</div></div>`).join("")}
+      ${q.e?`<div class="exp">${esc(q.e)}</div>`:""}</div>`;
+  }).join("");
+
+  const h = store("hq_hist") || [];
+  h.unshift({luc,mode:S.mode,ok,tot,sec});
+  store("hq_hist",h.slice(0,30));
+  S.lastWrong = S.qs.filter(q=>q.pick!==q.c).map(q=>q.orig);
+  $("redo").classList.toggle("hide",!S.lastWrong.length);
+  show("result");
+  send({ten:S.name,diem:ok,tong:tot,thoigian:fmt(sec),cau_sai:wrongNums.join(", ")||"không",che_do:S.mode==="exam"?"Thi thử":"Ôn tập",luc});
+}
+
+/* Gửi kết quả về Netlify Forms để giáo viên/admin xem */
+async function send(d){
+  $("rsend").textContent = "Đang gửi kết quả...";
+  try{
+    const body = new URLSearchParams({"form-name":"ketqua",bot:"",...d}).toString();
+    const r = await fetch("/",{method:"POST",headers:{"Content-Type":"application/x-www-form-urlencoded"},body});
+    $("rsend").textContent = r.ok ? "Kết quả đã được gửi cho người quản lý." : "Chưa gửi được kết quả (kết quả vẫn lưu trên máy này).";
+  }catch(e){
+    $("rsend").textContent = "Chưa gửi được kết quả (kết quả vẫn lưu trên máy này).";
+  }
+}
+
+/* ---------- GÓI MIỄN PHÍ VÀ PRO ---------- */
+const DEV = (()=>{let d=store("mh_dev"); if(!d){d=(crypto.randomUUID?crypto.randomUUID():String(Math.random()).slice(2)+Date.now()); store("mh_dev",d)} return d})();
+const ymd = ()=>{const d=new Date();return d.getFullYear()*10000+(d.getMonth()+1)*100+d.getDate()};
+const fmtD = s=>{s=String(s);return s.slice(6)+"/"+s.slice(4,6)+"/"+s.slice(0,4)};
+function lic(){const c=store("mh_code");const m=typeof c==="string"&&/^MH-(\d{8})-/.exec(c);return m&&+m[1]>=ymd()?{code:c,until:m[1]}:null}
+function used(){return +store("mh_used")||0}
+
+function renderQuota(){
+  const L=lic(), cnt=$("count");
+  if(L){
+    $("quota").innerHTML = '<span class="pro">PRO</span> Không giới hạn lượt tạo, tối đa '+CONFIG.proMax+' câu mỗi lượt. Hạn dùng: '+(+L.until>=20990101?'vĩnh viễn':fmtD(L.until))+'.';
+    cnt.max = CONFIG.proMax; $("cmax").textContent = "5 đến "+CONFIG.proMax;
+  } else {
+    const u = Math.min(used(),CONFIG.freeLimit), left = CONFIG.freeLimit-u;
+    let pips = '<span class="pips" aria-hidden="true">';
+    for(let i=0;i<CONFIG.freeLimit;i++) pips += '<span class="pip'+(i<left?' on':'')+'"></span>';
+    pips += '</span>';
+    $("quota").innerHTML = pips + 'Còn '+left+'/'+CONFIG.freeLimit+' lượt tạo miễn phí (tối đa '+CONFIG.freeMax+' câu mỗi lượt). <a href="#" id="up">Nâng cấp Pro</a> để tạo không giới hạn, tối đa '+CONFIG.proMax+' câu.';
+    cnt.max = CONFIG.freeMax; $("cmax").textContent = "5 đến "+CONFIG.freeMax;
+    if(+cnt.value > CONFIG.freeMax) cnt.value = CONFIG.freeMax;
+  }
+}
+
+function openPay(why){
+  $("payWhy").textContent = why || "Gói Pro không giới hạn lượt tạo đề và cho tạo đến "+CONFIG.proMax+" câu mỗi lượt.";
+  $("plans").innerHTML = CONFIG.plans.map(p=>`<div class="plan${p.best?" best":""}"><span>${esc(p.name)}</span><b>${esc(p.price)}</b></div>`).join("");
+  $("payRef").textContent = "PRO " + DEV.replace(/-/g,"").slice(0,6).toUpperCase();
+  const a = document.createElement("a"); a.href = CONFIG.contactLink; a.target = "_blank"; a.rel = "noopener"; a.textContent = CONFIG.contact;
+  $("payContact").replaceChildren(a);
+  $("codeMsg").textContent = "";
+  const d = $("pay");
+  if(!d.open) d.showModal();
+}
+document.addEventListener("click",e=>{ if(e.target && e.target.id==="up"){ e.preventDefault(); openPay(); } });
+$("payClose").addEventListener("click",()=>$("pay").close());
+$("activate").addEventListener("click", async ()=>{
+  const code = $("code").value.trim().toUpperCase();
+  const m = $("codeMsg");
+  if(!code){ m.textContent = "Em hãy nhập mã kích hoạt."; return }
+  m.textContent = "Đang kiểm tra mã...";
+  try{
+    const r = await fetch("/.netlify/functions/generate",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({verify:true,code})});
+    const d = await r.json().catch(()=>({}));
+    if(!r.ok || !d.ok) throw new Error(d.error || "Mã không đúng hoặc đã hết hạn.");
+    store("mh_code", code);
+    renderQuota();
+    $("pay").close();
+    $("genmsg").textContent = "Đã kích hoạt Pro (" + (+d.until>=20990101 ? "vĩnh viễn" : "hết hạn ngày " + fmtD(d.until)) + "). Em có thể tạo đề không giới hạn.";
+  }catch(e){ m.textContent = e.message || "Không kiểm tra được mã. Em thử lại nhé."; }
+});
+renderQuota();
+
+/* ---------- TẠO CÂU HỎI TỪ TÀI LIỆU ---------- */
+function loadScript(src){return new Promise((res,rej)=>{const s=document.createElement("script");s.src=src;s.onload=res;s.onerror=()=>rej(new Error("Không tải được thư viện đọc file. Hãy kiểm tra mạng."));document.head.appendChild(s)})}
+
+async function readFile(f){
+  const ext = f.name.split(".").pop().toLowerCase();
+  if(f.size > 15*1024*1024) throw new Error("File quá lớn (tối đa 15 MB).");
+  if(ext==="txt") return await f.text();
+  if(ext==="docx"){
+    if(!window.mammoth) await loadScript("https://cdnjs.cloudflare.com/ajax/libs/mammoth/1.6.0/mammoth.browser.min.js");
+    const r = await mammoth.extractRawText({arrayBuffer: await f.arrayBuffer()});
+    return r.value;
+  }
+  if(ext==="pdf"){
+    if(!window.pdfjsLib){
+      await loadScript("https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js");
+      pdfjsLib.GlobalWorkerOptions.workerSrc = "https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js";
+    }
+    const pdf = await pdfjsLib.getDocument({data: await f.arrayBuffer()}).promise;
+    let out = "";
+    for(let i=1;i<=pdf.numPages && out.length<60000;i++){
+      const pg = await pdf.getPage(i);
+      const tc = await pg.getTextContent();
+      out += tc.items.map(x=>x.str).join(" ") + "\n";
+    }
+    return out;
+  }
+  throw new Error("Chỉ hỗ trợ file .pdf, .docx hoặc .txt.");
+}
+
+$("gen").addEventListener("click", async ()=>{
+  const msg = $("genmsg"), btn = $("gen");
+  if(!$("name").value.trim()){ $("err").textContent="Em hãy nhập họ và tên trước khi bắt đầu."; $("name").focus(); return }
+  $("err").textContent = "";
+  const L = lic();
+  if(!L && used() >= CONFIG.freeLimit){ openPay("Em đã dùng hết " + CONFIG.freeLimit + " lượt tạo miễn phí."); return }
+  btn.disabled = true;
+  try{
+    let text = $("paste").value.trim();
+    const f = $("file").files[0];
+    if(f){ msg.textContent = "Đang đọc tài liệu..."; text = (await readFile(f)).trim(); }
+    text = text.replace(/\s+/g," ");
+    if(text.length < 300) throw new Error("Không đọc được đủ nội dung. Nếu là file PDF dạng ảnh chụp, hãy dán nội dung vào ô bên dưới.");
+    const want = Math.min(Math.max(parseInt($("count").value)||10,5), L ? CONFIG.proMax : CONFIG.freeMax);
+    const nCalls = Math.ceil(want/8);                 // mỗi lần gọi soạn tối đa khoảng 8 câu
+    text = text.slice(0, 30000*nCalls);
+    const size = Math.ceil(text.length/nCalls);
+    const per = Math.min(Math.ceil(want/nCalls)+1, 20); // dư 1 câu để bù câu trùng/lỗi
+    const parts = [];
+    for(let i=0;i<nCalls;i++){ const p = text.slice(i*size,(i+1)*size); if(p.length>=300) parts.push(p); }
+    if(!parts.length) parts.push(text);
+
+    let done = 0, fail = 0, lastErr = "", paywall = false;
+    const session = crypto.randomUUID ? crypto.randomUUID() : String(Date.now()) + Math.random();
+    const results = [];
+    const total = parts.length;
+    msg.textContent = "Đang soạn câu hỏi (0/" + total + " phần)...";
+    async function one(p){
+      try{
+        const r = await fetch("/.netlify/functions/generate",{
+          method:"POST", headers:{"Content-Type":"application/json"},
+          body: JSON.stringify({text:p, count:per, deviceId:DEV, session, code: L ? L.code : ""})
+        });
+        const data = await r.json().catch(()=>({}));
+        if(r.status===402) paywall = true;
+        if(r.status===401){ store("mh_code", null); renderQuota(); }
+        if(!r.ok) throw new Error(data.error || "Máy chủ chưa tạo được câu hỏi. Em thử lại sau nhé.");
+        results.push(...(data.questions||[]));
+      }catch(e){ fail++; lastErr = e.message; }
+      finally{ done++; msg.textContent = "Đang soạn câu hỏi (" + done + "/" + total + " phần)..."; }
+    }
+    for(let i=0;i<parts.length;i+=2) await Promise.all(parts.slice(i,i+2).map(one)); // 2 phần chạy song song
+
+    const seen = new Set();
+    let qs = results.filter(q=>q && typeof q.q==="string" && Array.isArray(q.a) && q.a.length>=2 && Number.isInteger(q.c) && q.a[q.c]!==undefined)
+      .filter(q=>{const k=q.q.trim().toLowerCase(); if(seen.has(k)) return false; seen.add(k); return true;});
+    if(!qs.length){
+      if(paywall){ store("mh_used", CONFIG.freeLimit); renderQuota(); openPay("Em đã dùng hết " + CONFIG.freeLimit + " lượt tạo miễn phí."); }
+      throw new Error(lastErr || "Không soạn được câu hỏi hợp lệ. Em thử lại hoặc dùng tài liệu khác.");
+    }
+    qs = qs.slice(0,want);
+    if(!L){ store("mh_used", used()+1); renderQuota(); }   // chỉ tính 1 lượt khi tạo thành công
+    msg.textContent = "";
+    start(qs.map(q=>({q:q.q, a:q.a.map(String), c:q.c, e:q.e||""})));
+  }catch(e){
+    msg.textContent = e.message || "Có lỗi xảy ra.";
+  }finally{
+    btn.disabled = false;
+  }
+});
+
+$("go").addEventListener("click",()=>start(QUESTIONS));
+$("submit").addEventListener("click",finish);
+$("again").addEventListener("click",()=>{renderHistory();show("start")});
+$("redo").addEventListener("click",()=>start(S.lastWrong));
+</script>
+</body>
+</html>
